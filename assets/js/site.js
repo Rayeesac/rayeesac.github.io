@@ -44,12 +44,25 @@
 	var header = $('.site-header');
 	var progress = $('#scrollProgress');
 	var ticking = false;
+	/* Measure layout once (and on resize) instead of on every scroll frame,
+	   so reading scrollHeight never forces a reflow during scrolling. */
+	var maxScroll = 0;
+	function measure() {
+		maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+	}
 	function onScroll() {
 		var y = window.scrollY;
-		var max = document.documentElement.scrollHeight - window.innerHeight;
-		header.classList.toggle('scrolled', y > 10);
-		progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+		var scrolled = y > 10;
+		if (header.classList.contains('scrolled') !== scrolled) header.classList.toggle('scrolled', scrolled);
+		progress.style.transform = 'scaleX(' + (maxScroll > 0 ? y / maxScroll : 0) + ')';
 		ticking = false;
+	}
+	/* ResizeObserver callbacks run after layout, so measuring there is free. */
+	if ('ResizeObserver' in window) {
+		new ResizeObserver(measure).observe(document.documentElement);
+	} else {
+		window.addEventListener('resize', measure, { passive: true });
+		window.addEventListener('load', measure);
 	}
 	window.addEventListener('scroll', function () {
 		if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
