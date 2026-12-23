@@ -339,10 +339,8 @@
         stickyHeader: function (e) {
             $(window).scroll(function () {
                 if ($(this).scrollTop() > 250) {
-                    $('.header-left .logo img').attr('src','assets/img/rayeesac-logo.webp');
                     $('.header--sticky').addClass('sticky')
                 } else {
-                    $('.header-left .logo img').attr('src','assets/img/rayees-brand.webp');
                     $('.header--sticky').removeClass('sticky')
                 }
             })
@@ -429,7 +427,7 @@
                 filter: ':not(.external)',
                 easing: 'swing',
                 scrollChange: function($currentListItem) {
-
+                    console.log(this);
                 }
             });
         },
