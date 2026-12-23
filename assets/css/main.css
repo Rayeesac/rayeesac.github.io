@@ -214,51 +214,9 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 	color: var(--muted);
 	margin-bottom: 1.8rem;
 }
-.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 2s infinite; }
-@keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-
-.hero-title { font-size: clamp(2.8rem, 7.2vw, 5.8rem); font-weight: 700; letter-spacing: -0.045em; line-height: .98; margin-bottom: 1.8rem; }
-.hero-title .line { display: block; }
-.line-outline { color: transparent; -webkit-text-stroke: 1.5px var(--text); }
-.rotator { font-style: normal; color: var(--accent); display: inline-block; min-width: 4ch; transition: opacity .35s, transform .35s var(--ease), filter .35s; }
-.rotator.out { opacity: 0; transform: translateY(.25em); filter: blur(6px); }
-
-.hero-lede { font-size: clamp(1.02rem, 1.4vw, 1.15rem); color: var(--muted); max-width: 52ch; margin-bottom: 2.2rem; }
-.hero-lede strong { color: var(--text); font-weight: 600; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 2.4rem; }
-
-.socials { display: flex; gap: .55rem; }
-.socials a {
-	display: grid; place-items: center; width: 44px; height: 44px;
-	border-radius: 12px; border: 1px solid var(--border);
-	color: var(--muted);
-	transition: color .2s, border-color .2s, transform .25s var(--ease), background-color .2s;
-}
-.socials a:hover { color: #fff; background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
-
-.hero-visual { display: flex; justify-content: center; }
-.portrait { position: relative; width: min(100%, 420px); aspect-ratio: 4 / 5; }
-.portrait::before {
-	content: ""; position: absolute; inset: 0;
-	border-radius: 200px 200px var(--radius) var(--radius);
-	background:
-		radial-gradient(circle at 50% 30%, rgba(255, 1, 79, 0.35), transparent 60%),
-		linear-gradient(160deg, var(--surface-2), var(--surface));
-	border: 1px solid var(--border);
-}
-.portrait-ring {
-	position: absolute; inset: -18px;
-	border-radius: 220px 220px calc(var(--radius) + 18px) calc(var(--radius) + 18px);
-	border: 1px dashed var(--border-strong);
-	pointer-events: none;
-}
-.portrait img {
-	position: absolute; left: 50%; bottom: 0;
-	width: 92%; height: 108%; object-fit: cover; object-position: top center;
-	transform: translateX(-50%);
-	border-radius: 0 0 var(--radius) var(--radius);
-	filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .35));
-}
+.pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ok); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(3); opacity: 0; } }
 .chip {
 	position: absolute; z-index: 2;
 	display: inline-flex; align-items: center; gap: .55rem;
@@ -268,6 +226,7 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 	box-shadow: var(--shadow);
 	font: 500 .82rem var(--font-mono); color: var(--text); white-space: nowrap;
 	animation: float 6s ease-in-out infinite;
+	will-change: transform;
 }
 .chip svg { width: 15px; height: 15px; color: var(--accent); }
 /* Chips sit only in empty space around the photo: one chip above the shoulder on
@@ -282,13 +241,13 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
 @keyframes float { 50% { transform: translateY(-10px); } }
 
 .marquee { border-block: 1px solid var(--border); background: var(--bg-alt); overflow: hidden; padding: 1.1rem 0; }
-.marquee-track { display: flex; gap: 2.2rem; width: max-content; animation: marquee 38s linear infinite; }
+.marquee-track { display: flex; gap: 2.2rem; width: max-content; animation: marquee 38s linear infinite; will-change: transform; }
 .marquee span { font: 600 clamp(1.05rem, 2vw, 1.125rem) var(--font-display); letter-spacing: -0.01em; white-space: nowrap; color: var(--muted); }
 .marquee span:nth-child(even) { color: var(--accent); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* 6. Sections -------------------------------------------------------------- */
-.section { padding-block: var(--section-y); position: relative; }
+.section { padding-block: var(--section-y); position: relative; content-visibility: auto; contain-intrinsic-size: auto 800px; }
 .section-alt { background: var(--bg-alt); border-block: 1px solid var(--border); }
 .section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.1rem; }
 .section-index { font: 500 .8rem var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: .14em; }

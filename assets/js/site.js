@@ -57,17 +57,18 @@
 		progress.style.transform = 'scaleX(' + (maxScroll > 0 ? y / maxScroll : 0) + ')';
 		ticking = false;
 	}
-	/* ResizeObserver callbacks run after layout, so measuring there is free. */
+	/* ResizeObserver fires after layout (including once on observe), so measuring
+	   and the first scroll-state update both happen without forcing a reflow. */
+	function measureAndUpdate() { measure(); onScroll(); }
 	if ('ResizeObserver' in window) {
-		new ResizeObserver(measure).observe(document.documentElement);
+		new ResizeObserver(measureAndUpdate).observe(document.documentElement);
 	} else {
-		window.addEventListener('resize', measure, { passive: true });
-		window.addEventListener('load', measure);
+		window.addEventListener('resize', measureAndUpdate, { passive: true });
+		window.addEventListener('load', measureAndUpdate);
 	}
 	window.addEventListener('scroll', function () {
 		if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
 	}, { passive: true });
-	onScroll();
 
 	/* Active nav link ------------------------------------------------------- */
 	var links = $$('a[href^="#"]', nav);
