@@ -51,10 +51,9 @@
     <meta name="msapplication-TileColor" content="#ff0000">
     <meta name="theme-color" content="#ffffff">
 
-	<!-- Fonts -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+	<!-- Fonts (self-hosted) -->
+	<link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk.woff2" crossorigin>
+	<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
 
 	<link rel="preload" as="image" href="assets/img/rayees.webp">
 	<link rel="stylesheet" href="assets/css/main.css">
@@ -123,21 +122,21 @@
 			<div class="hero-grid-bg" aria-hidden="true"></div>
 			<div class="wrap hero-inner">
 				<div class="hero-copy">
-					<p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>Senior Application Developer @ IBM · India</p>
+					<p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Senior Application Developer @ IBM · India</p>
 
-					<h1 class="hero-title reveal">
+					<h1 class="hero-title">
 						<span class="line">Rayees AC</span>
 						<span class="line line-outline">builds the web</span>
 						<span class="line">that <em class="rotator" id="rotator" aria-live="polite">scales.</em></span>
 					</h1>
 
-					<p class="hero-lede reveal">
+					<p class="hero-lede">
 						Senior Application Developer at <strong>IBM</strong> with 7+ years turning ideas into fast, reliable products.
 						I build back-ends in <strong>Python &amp; Django</strong>, data pipelines with <strong>Pandas &amp; NumPy</strong>,
 						and enterprise asset-management solutions on <strong>IBM Maximo</strong>.
 					</p>
 
-					<div class="hero-cta reveal">
+					<div class="hero-cta">
 						<a class="btn btn-solid" href="#contact">Start a conversation
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
 						</a>
@@ -146,7 +145,7 @@
 						</a>
 					</div>
 
-					<ul class="socials reveal" aria-label="Social profiles">
+					<ul class="socials" aria-label="Social profiles">
 						<li><a href="https://in.linkedin.com/in/rayeesac" target="_blank" rel="noopener" aria-label="LinkedIn">
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></a></li>
 						<li><a href="https://github.com/Rayeesac" target="_blank" rel="noopener" aria-label="GitHub">
@@ -158,7 +157,7 @@
 					</ul>
 				</div>
 
-				<div class="hero-visual reveal">
+				<div class="hero-visual">
 					<div class="portrait">
 						<div class="portrait-ring" aria-hidden="true"></div>
 						<img src="assets/img/rayees.webp" alt="Portrait of Rayees AC" width="2602" height="3442" fetchpriority="high">
